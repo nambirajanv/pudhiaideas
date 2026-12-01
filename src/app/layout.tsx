@@ -21,7 +21,11 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role}`,
   description: profile.tagline,
-  metadataBase: new URL("https://nambirajan.work"),
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"
+  ),
   openGraph: {
     title: `${profile.name} — ${profile.role}`,
     description: profile.tagline,

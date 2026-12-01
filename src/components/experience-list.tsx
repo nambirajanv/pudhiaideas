@@ -18,7 +18,7 @@ export function ExperienceList() {
             </p>
             <p className="text-sm text-muted">{job.company}</p>
           </div>
-          <p className="text-[15px] leading-relaxed text-muted">{job.summary}</p>
+          <p className="text-[15px] leading-relaxed text-muted">{job.summary ?? ""}</p>
         </Reveal>
       ))}
     </ol>

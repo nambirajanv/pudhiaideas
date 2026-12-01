@@ -1,307 +1,480 @@
 // ---------------------------------------------------------------------------
-// Site content. This is the ONLY file you should need to edit to swap in
-// your real name, bio, work history and case studies. Replace the
-// placeholder copy and image paths below with your own.
+// Site content. This is the ONLY file you should need to edit to change
+// copy, case studies, images or links. Images live in /public/images.
 // ---------------------------------------------------------------------------
+
+export type Img = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  /** CSS object-position for cropped covers, e.g. "right" */
+  position?: string;
+};
 
 export type CaseStudySection = {
   heading: string;
   body: string[];
+  list?: string[];
+  images?: Img[];
 };
-
-export type CoverVariant = "ledger" | "onboarding" | "triage" | "system";
 
 export type Project = {
   slug: string;
   title: string;
   tagline: string;
-  role: string;
-  year: string;
   company: string;
+  platform: string;
   tags: string[];
-  cover: {
-    /** Illustrated UI mockup used as the cover. Swap for a real image later. */
-    variant: CoverVariant;
-    /** Soft background tint, defined in globals.css (.tone-*) */
-    tone: "violet" | "sage" | "peach" | "slate";
-  };
-  /** Headline numbers shown big at the top of the case study */
+  cover: Img;
+  /** Label/value pairs shown under the title (role, team, tools, timeline…) */
+  meta: { label: string; value: string }[];
+  /** Headline numbers shown big near the top of the case study */
   metrics: { value: string; label: string }[];
-  overview: string;
+  overview: string[];
   sections: CaseStudySection[];
-  outcomes: string[];
+  learnings: string[];
+  nextSteps?: string[];
   nextSlug?: string;
 };
 
 export const profile = {
-  name: "Nambirajan V",
-  initials: "NV",
+  name: "Nambirajan",
+  initials: "N",
   role: "Senior Product Designer",
-  location: "Bengaluru, India",
-  tagline:
-    "I design product experiences that make complex software feel obvious — for fintech, B2B SaaS, and platform teams shipping at scale.",
-  headline: ["I make complex software", "feel", "obvious."],
+  location: "Berlin, Germany",
+  headline: ["I design user-friendly interfaces that", "scale", "."],
+  status: "Senior Product Designer at CARIAD · Berlin",
   intro:
-    "I'm Nambirajan, a senior product designer with 8+ years across fintech, B2B SaaS and design systems. I work end to end, from research to the last edge case in engineering handoff.",
-  availability: "Open to senior & lead roles",
-  shortBio:
-    "Senior Product Designer with 8+ years turning ambiguous 0→1 problems and messy legacy systems into products people actually enjoy using. I work end to end — research, systems thinking, interaction design, and the messy handoff into engineering — and I care as much about the 3am edge case as the pixel-perfect hero shot.",
+    "Hello! I'm Nambirajan. I've designed for companies of every size — global brands like Volkswagen and Walmart, and startups like Paytm. I also help run UXDX Berlin city chapter events.",
+  tagline:
+    "Senior Product Designer in Berlin, designing user-friendly interfaces that scale — for Volkswagen Group, Walmart and Paytm.",
+  aboutHeadline: "Designer, dad, quizzer. Currently living and working in Berlin.",
   longBio: [
-    "I'm a product designer based in Bengaluru, currently focused on design systems and core product flows for B2B platforms. Over the last eight years I've worked across fintech, developer tools, and marketplace products, usually joining early enough to help define what “good” looks like before the team has a shared vocabulary for it.",
-    "My approach starts with getting uncomfortably close to the problem — sitting in support calls, reading churn interviews, pairing with engineers on the data model — before a single wireframe gets drawn. I've found the best product decisions rarely come from the design tool; they come from noticing the thing nobody wrote down.",
-    "I've led design for products used by millions of monthly active users, built and scaled design systems adopted by 40+ engineers, and mentored designers moving into senior and lead roles. I'm equally comfortable presenting a strategy deck to a VP and debugging spacing tokens in a component library.",
-    "Outside of work I write about design systems and craft, sketch furniture I'll probably never build, and am a slow but stubborn distance runner.",
+    "I have been designing apps and digital experiences for startups and established brands since the days when Adobe Illustrator was used to design mobile apps. Then we moved to Sketch, and now it's all a Figma-nt of your imagination.",
+    "After completing my post-graduation in Interaction Design at NID Bangalore, I worked as a Product Designer at a few startups, including Paytm in India. That's where I got to experience the Indian government's demonetisation initiative, and its consequences for the fintech world in India, first hand.",
+    "Later I was fortunate to work with Walmart Labs, redesigning the Android and iOS app experience for Sam's Club Mexico. While at Walmart Labs, I travelled to Mexico City to run usability testing studies for the brand.",
+    "I moved to Berlin in February 2022 and continued my journey in the Volkswagen digital universe. I currently work as a Senior Product Designer at CARIAD.",
+    "In my free time I love reading and practising my German on Duolingo. My current streak is 529 days and growing.",
   ],
-  email: "hello@nambirajan.work",
-  resumeUrl: "/resume.pdf",
-  social: [
-    { label: "Email", href: "mailto:hello@nambirajan.work" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/nambirajan" },
-    { label: "Twitter / X", href: "https://twitter.com/nambirajan" },
-    { label: "Dribbble", href: "https://dribbble.com/nambirajan" },
-    { label: "Résumé", href: "/resume.pdf" },
-  ],
+  portrait: {
+    src: "/images/portrait.webp",
+    alt: "Nambirajan standing outside the Bauhaus Design Museum in Weimar",
+    width: 759,
+    height: 1012,
+    caption: "At the Bauhaus Design Museum in Weimar",
+  } satisfies Img,
+  email: "pudhiaideas@gmail.com",
+  /** Add a PDF to /public and set this to e.g. "/resume.pdf" to show résumé buttons. */
+  resumeUrl: undefined as string | undefined,
+  /** Add your LinkedIn URL here, e.g. "https://www.linkedin.com/in/your-handle". */
+  linkedinUrl: undefined as string | undefined,
 };
 
-export const stats = [
-  { value: "8+", label: "Years designing products" },
-  { value: "12k+", label: "Teams using my work daily" },
-  { value: "92%", label: "Design system adoption" },
-  { value: "4", label: "Designers mentored" },
+export const social = [
+  { label: "Email", href: `mailto:${profile.email}` },
+  ...(profile.linkedinUrl ? [{ label: "LinkedIn", href: profile.linkedinUrl }] : []),
+  ...(profile.resumeUrl ? [{ label: "Résumé", href: profile.resumeUrl }] : []),
 ];
 
-export const process = [
+export const stats = [
+  { value: "10 yrs", label: "Designing products, since 2016" },
+  { value: "56k+", label: "VW service appointments booked" },
+  { value: "0→40%", label: "Grocery share of Sam's Club MX sales" },
+  { value: "529", label: "Day Duolingo streak (auf Deutsch)" },
+];
+
+export const community = {
+  title: "Bringing Berlin's design community together",
+  body: "Alongside product work, I help lead community design events for the UXDX Berlin city chapter: talks, conversations, and a lot of people who care about building better products.",
+  image: {
+    src: "/images/uxdx-berlin.webp",
+    alt: "Photos from UXDX Berlin city chapter events: a speaker presenting and a packed audience",
+    width: 1080,
+    height: 504,
+  } satisfies Img,
+};
+
+/** Lessons pulled from the case studies, shown on the home page. */
+export const lessons = [
   {
-    title: "Get close to the problem",
-    body: "Support calls, churn interviews, shadowing real work. The best insight is usually the thing nobody wrote down.",
+    title: "Adaptive, but still simple",
+    body: "Components that flex across brands and dealers are only useful if the experience stays simple for the person booking.",
   },
   {
-    title: "Reframe before I draw",
-    body: "Most hard problems get easier once you ask a better question. I spend real time here, with engineers in the room.",
+    title: "Trust drives conversion",
+    body: "Addressing security and uncertainty head-on helped more people finish what they started.",
   },
   {
-    title: "Design in the material",
-    body: "Prototypes over pictures. I test with real data and real edge cases, because that's where products break.",
+    title: "Clear steps remove anxiety",
+    body: "Stepwise guidance turns stressful tasks like returns into something people can do with confidence.",
   },
   {
-    title: "Ship, measure, systemise",
-    body: "Release in thin slices, watch what happens, and fold what works back into the design system.",
+    title: "Listen beyond analytics",
+    body: "Usability tests and user feedback surface the pain points that dashboards miss.",
   },
 ];
 
 export const skills = {
   focus: [
-    "Product strategy & 0→1",
-    "Design systems",
-    "Interaction & UX design",
-    "User research",
-    "Cross-functional leadership",
-    "Design mentorship",
+    "Mobile app design",
+    "E-commerce UX",
+    "Automotive & connected car",
+    "Multi-brand design systems",
+    "Usability testing",
+    "Competitive research",
   ],
-  tools: [
-    "Figma",
-    "Framer",
-    "Linear",
-    "Notion",
-    "Principle",
-    "HTML / CSS",
-  ],
+  tools: ["Figma", "Miro", "UserTesting.com"],
 };
 
-export const experience = [
+export const experience: {
+  company: string;
+  role: string;
+  period: string;
+  summary?: string;
+}[] = [
   {
-    company: "Ledgerly",
+    company: "CARIAD, Berlin",
     role: "Senior Product Designer",
-    period: "2022 — Present",
+    period: "2022 — Now",
     summary:
-      "Leading design for the core ledger and reconciliation product used by 12,000+ finance teams. Own the design system and mentor two mid-level designers.",
+      "Designing service experiences in the Volkswagen Group apps, adapted across Volkswagen, Audi and Škoda.",
   },
   {
-    company: "Fintrace",
+    company: "Glance, Bengaluru",
+    role: "Lead Product Designer",
+    period: "2021",
+  },
+  {
+    company: "Walmart, Bangalore",
     role: "Product Designer",
-    period: "2019 — 2022",
+    period: "2018 — 2021",
     summary:
-      "First design hire. Built the product's design language from zero, shipped the onboarding and payments flows, and grew the design team to four.",
+      "Redesigned the Sam's Club Mexico Android and iOS app experience, including order tracking and returns. Ran usability studies in Mexico City.",
   },
   {
-    company: "Studio Loop",
-    role: "Product Designer, Client Projects",
-    period: "2017 — 2019",
-    summary:
-      "Designed web and mobile products for early-stage startups across healthtech, logistics, and consumer social.",
+    company: "Creo, Bangalore",
+    role: "Product Designer",
+    period: "2018",
   },
   {
-    company: "Freelance",
-    role: "Visual & UI Designer",
-    period: "2015 — 2017",
+    company: "Paytm, Noida",
+    role: "Product Designer",
+    period: "2016 — 2017",
     summary:
-      "Branding, marketing sites and UI design for small businesses and startups while finishing my design degree.",
+      "Designed fintech experiences through India's 2016 demonetisation, a defining moment for digital payments in India.",
   },
 ];
 
+export const education = [
+  { period: "2016", title: "Masters in Interaction Design", place: "National Institute of Design (NID)" },
+  { period: "2008", title: "Bachelor of Engineering", place: "" },
+];
+
+export const beyondWork = {
+  title: "Beyond work",
+  body: "A short video I made about German culture crossed 204k views, a blog post reviewing the design of India's new currency notes has around 2k reads, and the Duolingo owl and I are still going strong.",
+  image: {
+    src: "/images/about-collage.webp",
+    alt: "Collage: a short video about German culture with 204k views, a blog post reviewing Indian currency note design with 2k reads, and a 500-day Duolingo streak",
+    width: 1600,
+    height: 1328,
+  } satisfies Img,
+};
+
 export const projects: Project[] = [
   {
-    slug: "ledgerly-reconciliation",
-    title: "Redesigning reconciliation for finance teams",
+    slug: "volkswagen-service-booking",
+    title: "Simplifying 100k+ service appointment bookings for Volkswagen customers",
     tagline:
-      "Turned a spreadsheet-shaped workflow into a guided product surface, cutting monthly close time by 38%.",
-    role: "Lead Product Designer",
-    year: "2023 — 2024",
-    company: "Ledgerly",
-    tags: ["0→1", "B2B SaaS", "Fintech", "Design systems"],
-    cover: { variant: "ledger", tone: "violet" },
-    metrics: [
-      { value: "−38%", label: "Monthly close time" },
-      { value: "12→74%", label: "Tool adoption" },
-      { value: "3", label: "Teams reusing the patterns" },
+      "An adaptive dealer appointment experience for Volkswagen, Audi and Škoda customers. It scales across the European market and is on track to simplify 100k+ customer service interactions a year.",
+    company: "CARIAD · Volkswagen Group",
+    platform: "iOS & Android",
+    tags: ["Automotive", "Mobile app", "Multi-brand"],
+    cover: {
+      src: "/images/cover-vw.webp",
+      alt: "Hand holding a phone showing the VW service appointment time-slot picker",
+      width: 1600,
+      height: 800,
+    },
+    meta: [
+      { label: "My role", value: "Sole product designer, from concept to testing, dev handover and brand rollout" },
+      { label: "Team", value: "1 UX designer, 2 iOS & 2 Android devs, PM, business engineer" },
+      { label: "Tools", value: "Figma" },
+      { label: "Timeline", value: "Since March 2024" },
     ],
-    overview:
-      "Finance teams using Ledgerly were still doing account reconciliation in exported spreadsheets because the in-app tool couldn't handle real-world messiness — partial matches, multi-currency entries, and manual adjustments. I led the redesign of reconciliation from research through to a phased rollout across our largest accounts.",
+    metrics: [
+      { value: "56k+", label: "Service appointments booked so far" },
+      { value: "€800", label: "Average dealer revenue per appointment" },
+      { value: "400k+", label: "VW users who can book appointments" },
+    ],
+    overview: [
+      "Imagine needing an oil change for your car but having to call your dealer or visit their website, despite having a VW app on your phone. Then getting on a call with the dealership to explain your problem. Then having no idea when the service is completed. And how do you get around while your car is being serviced?",
+      "These were some of the problems we solved in this project. Our goal: translate the in-car convenience to a native mobile app experience, while solving for the messy reality that VW's diverse dealer network offered wildly different service catalogues.",
+    ],
     sections: [
       {
         heading: "The problem",
         body: [
-          "Our largest customers — finance teams closing books for companies with $50M+ in revenue — had quietly abandoned the in-product reconciliation tool. Support tickets and churn interviews kept surfacing the same pattern: the tool assumed transactions matched 1:1, but real accounting rarely works that way.",
-          "I spent three weeks shadowing finance analysts during month-end close, watching them reconcile in spreadsheets they'd built themselves, each with their own ad-hoc logic for handling partial matches and adjustments.",
+          "Service appointment booking in the VW mobile app demanded a fundamentally different approach from the in-car experience. VW's dealer network also varied widely, from small partners with 8 services to large centres with 40+ service offerings. That required a flexible solution that worked across both extremes.",
+          "Business goal: design an adaptive, mobile-native experience that lets VW Group customers book a service appointment conveniently.",
+        ],
+        images: [
+          {
+            src: "/images/vw-screens.webp",
+            alt: "Three app screens: choosing services, picking an appointment time, and the booking summary",
+            width: 1600,
+            height: 1066,
+            caption: "Choose services → pick a slot → review and submit.",
+          },
         ],
       },
       {
-        heading: "Reframing the problem",
+        heading: "Research",
         body: [
-          "The insight that unlocked the redesign: analysts weren't trying to match transactions, they were trying to explain differences. Once we reframed the core interaction from “match these two rows” to “explain this variance,” the whole information architecture fell into place.",
-          "I worked closely with two engineers to prototype a matching engine that could suggest likely groupings, then designed the review surface so an analyst's job became confirming or correcting a suggestion rather than starting from a blank slate.",
+          "Volkswagen already had an appointment booking flow on the in-car display, so I used the in-car system as the reference for the initial iterations. Without a defined PR document, I worked from the existing reference screens to derive insights and create the MVP (v1.0).",
+        ],
+        images: [
+          {
+            src: "/images/vw-incar.webp",
+            alt: "The existing in-car infotainment screen for requesting a workshop appointment",
+            width: 1600,
+            height: 1617,
+            caption: "The in-car screens that served as the starting reference.",
+          },
         ],
       },
       {
-        heading: "Design & systems work",
+        heading: "Progressive complexity",
         body: [
-          "The new reconciliation workspace introduced a handful of new components — grouped transaction cards, an inline variance explainer, and a confidence indicator for suggested matches — all of which we contributed back into the shared design system so other teams could reuse the patterns.",
-          "We ran three rounds of usability testing with finance analysts at existing customers before the first phased rollout, iterating on density and keyboard-first interaction since power users were doing this work for hours at a stretch.",
+          "With the business goal in mind, we first analysed the existing in-car flow. Some interaction patterns needed to be adapted for mobile, so we shipped in stages:",
+        ],
+        list: [
+          "v1.0: an MVP with a static list of available services",
+          "v1.5: time-slot selection added after choosing a service",
+          "v2.0: a dynamic list of services, sourced from real dealer data",
+          "v2.1: service history, plus rescheduling, cancelling and editing appointments",
+        ],
+        images: [
+          {
+            src: "/images/vw-v1.webp",
+            alt: "The v1.0 appointment booking flow with a static list of services",
+            width: 1600,
+            height: 1720,
+            caption:
+              "v1.0: the MVP had a static list of services and no time selection. Later versions added 'Predictive Maintenance' components to tailor the experience.",
+          },
+        ],
+      },
+      {
+        heading: "One flow, many brands",
+        body: [
+          "Once the reviews were done and the team was aligned, I finalised the design in Figma. Brand designers from Volkswagen, Audi and Škoda then adapted it to their own brand language, colours and typography. Throughout the process we had weekly calls and feedback rounds.",
+          "Working with brand designers across the VW Group taught me how differently each brand approaches design and customisation.",
+        ],
+        images: [
+          {
+            src: "/images/vw-brands.webp",
+            alt: "The same appointment screen adapted for CARIAD, Volkswagen and Audi brand styles",
+            width: 1600,
+            height: 974,
+            caption: "The same foundation, adapted for CARIAD, Volkswagen and Audi.",
+          },
+        ],
+      },
+      {
+        heading: "Usability testing",
+        body: [
+          "I built a fully functional, high-fidelity prototype of the new flows in Figma, wrote a usability test script with tasks, and recruited participants who fit the target audience. Following Steve Krug's method, I ran 6 tests in the first round and 3 in the second.",
+          "The tests surfaced minor usability issues, which we fixed. For example, some participants believed closing the service-advisor drawer would lose their selected advisor.",
         ],
       },
     ],
-    outcomes: [
-      "38% reduction in average monthly close time across pilot accounts",
-      "Reconciliation tool usage went from 12% to 74% of eligible accounts within two quarters",
-      "New matching and variance components adopted by 3 other product teams",
+    learnings: [
+      "How to create adaptive components and still keep the user experience simple.",
+      "Trust-building matters: addressing security concerns helped increase conversions.",
+      "Flexibility improves usability: letting users skip steps improved retention.",
     ],
-    nextSlug: "fintrace-onboarding",
+    nextSteps: [
+      "Fold further requirements into the same booking flow without adding complexity.",
+      "Design the rest of the journey: while the car is being serviced and when it's ready for pickup, with notifications and alerts.",
+    ],
+    nextSlug: "sams-club-order-tracking",
   },
   {
-    slug: "fintrace-onboarding",
-    title: "Rebuilding onboarding to fix a 61% drop-off",
+    slug: "sams-club-order-tracking",
+    title: "Increasing grocery orders for Sam's Club Mexico by 40%",
     tagline:
-      "Rebuilt first-run onboarding around a single moment of value, lifting activation from 39% to 68%.",
-    role: "Product Designer",
-    year: "2021",
-    company: "Fintrace",
-    tags: ["Activation", "Fintech", "0→1"],
-    cover: { variant: "onboarding", tone: "sage" },
-    metrics: [
-      { value: "39→68%", label: "Activation rate" },
-      { value: "2m 10s", label: "Time to first value" },
-      { value: "2", label: "Launches reusing the flow" },
+      "Designing 'Where is my order' (WISMO): a home page component that lets members track grocery and general merchandise orders, every step of the way.",
+    company: "Walmart Labs · Sam's Club Mexico",
+    platform: "Android & iOS",
+    tags: ["E-commerce", "Grocery", "Mobile app"],
+    cover: {
+      src: "/images/cover-wismo.webp",
+      alt: "Hand holding a phone showing the Sam's Club Mexico home page with the order tracking card",
+      width: 1600,
+      height: 800,
+    },
+    meta: [
+      { label: "My role", value: "Product Designer" },
+      { label: "Company", value: "Walmart Labs" },
+      { label: "Product", value: "Sam's Club Mexico app" },
+      { label: "Platform", value: "Android & iOS" },
     ],
-    overview:
-      "New signups at Fintrace were dropping off before connecting their first bank account — the single action that unlocked the product's core value. I redesigned onboarding around getting a user to that moment as directly as possible.",
+    metrics: [
+      { value: "0→40%", label: "Grocery orders' share of overall sales" },
+      { value: "1", label: "Tracking component for grocery and GM orders" },
+      { value: "3", label: "Competitor apps benchmarked" },
+    ],
+    overview: [
+      "WISMO (Where Is My Order) gives Sam's Club members a clear, real-time view of their orders, whether shipped to their home or ready for Club pickup. Customers know exactly where their items are and when to expect them. That reduces uncertainty and cuts down WISMO-related call-centre volume.",
+    ],
     sections: [
       {
-        heading: "Finding where trust broke down",
+        heading: "Problem & goal",
         body: [
-          "Funnel data showed the biggest drop happened on the bank-connection screen, but analytics couldn't tell us why. Five moderated sessions later, the pattern was obvious: users didn't trust an unfamiliar fintech product with their bank credentials before they understood what they'd get in return.",
+          "A WISMO that worked for both grocery and GM (general merchandise) orders needed a flexible component that adapted to the kind of order.",
+          "We revamped the Order History page along with the WISMO component on the home page. This also made order tracking consistent across the different pages of the Sam's Club Mexico app.",
         ],
       },
       {
-        heading: "Sequencing value before the ask",
+        heading: "Competitor analysis",
         body: [
-          "I restructured onboarding so users saw a preview of their own data — populated with a sample account — before being asked to connect anything real. The bank connection step moved from screen one to screen three, now framed as “finish setting up your real account” rather than a cold ask.",
-          "I also worked with our security team to design a trust panel addressing the specific concerns that came up in research — read-only access, bank-level encryption, and a visible logo of the aggregator we used — placed directly next to the connect button.",
+          "I started by looking at how other apps display order tracking, comparing ASDA, Amazon and BigBasket, to understand the patterns people already know.",
+        ],
+        images: [
+          {
+            src: "/images/wismo-competitors.webp",
+            alt: "Order tracking screens from ASDA, Amazon and BigBasket",
+            width: 1600,
+            height: 1240,
+            caption: "How ASDA, Amazon and BigBasket surface order tracking.",
+          },
+        ],
+      },
+      {
+        heading: "Exploring the component",
+        body: [
+          "I explored many iterations of the home page component before landing on a compact tracker that shows the order status, delivery or pickup window and items at a glance.",
+        ],
+        images: [
+          {
+            src: "/images/wismo-explorations.webp",
+            alt: "Four early iterations of the WISMO home page component",
+            width: 1600,
+            height: 1235,
+            caption: "Initial explorations for the home page component.",
+          },
+          {
+            src: "/images/wismo-iterations.webp",
+            alt: "Four refined iterations of the WISMO home page component with delivery status",
+            width: 1600,
+            height: 1243,
+            caption: "Later iterations, refining status, timing and item previews.",
+          },
+        ],
+      },
+      {
+        heading: "Order history & details",
+        body: [
+          "Along with the home page component, we redesigned the Order History and Order Details pages. General merchandise tracking was included alongside grocery orders for consistency, and active orders got their own section so recent orders get more emphasis than past ones.",
         ],
       },
     ],
-    outcomes: [
-      "Activation (users who connected an account) rose from 39% to 68%",
-      "Time to first value dropped from 6m 40s to 2m 10s on average",
-      "Onboarding pattern reused for two subsequent product launches",
+    learnings: [
+      "Grocery and GM orders are different, and so is the way people handle them.",
+      "A live tracking component works best for quickly fulfilled orders like groceries.",
+      "Flexibility improves engagement: a consistent experience across touchpoints matters.",
     ],
-    nextSlug: "studio-loop-triage",
+    nextSteps: [
+      "Use geolocation to track deliveries during the last steps.",
+      "Give customers an easy way to reach customer care when an order is delayed.",
+    ],
+    nextSlug: "sams-club-returns",
   },
   {
-    slug: "studio-loop-triage",
-    title: "A triage system for a healthtech startup's care team",
+    slug: "sams-club-returns",
+    title: "Hassle-free returns for Walmart Mexico customers",
     tagline:
-      "Designed a queue-based triage tool that let a 6-person care team handle 3x patient volume without adding headcount.",
-    role: "Product Designer (Client Project)",
-    year: "2018",
-    company: "Studio Loop × Confidential Healthtech Client",
-    tags: ["Healthtech", "Internal tools", "0→1"],
-    cover: { variant: "triage", tone: "peach" },
-    metrics: [
-      { value: "3×", label: "Volume, same headcount" },
-      { value: "47→9m", label: "Urgent response time" },
-      { value: "200+", label: "Messages per person / day" },
+      "Redesigned the returns experience at Sam's Club to build trust, boost satisfaction and reduce customer effort, increasing the lifetime value of Walmart customers.",
+    company: "Walmart Labs · Sam's Club Mexico",
+    platform: "Web & mobile web",
+    tags: ["E-commerce", "Returns", "Web"],
+    cover: {
+      src: "/images/cover-returns.webp",
+      alt: "The 'Review and start your return' screen of the redesigned returns flow",
+      width: 1600,
+      height: 638,
+      position: "75% center",
+    },
+    meta: [
+      { label: "My role", value: "One of two designers" },
+      { label: "Team", value: "Product manager, 2 engineers, QA, content strategist" },
+      { label: "Tools", value: "Figma, Miro, UserTesting.com" },
+      { label: "Timeline", value: "12 weeks" },
     ],
-    overview:
-      "A telehealth startup's care coordination team was managing incoming patient messages through a shared inbox, and it was falling over as patient volume grew. I designed a purpose-built triage tool from scratch.",
+    metrics: [
+      { value: "70M MXN", label: "Projected incremental GMV per year, from better retention" },
+      { value: "6.5M MXN", label: "Call-centre savings when 80% of returns move to web & app" },
+      { value: "12 wks", label: "From research to final design" },
+    ],
+    overview: [
+      "Sam's Club, part of the Walmart family, needed a smoother process for handling product returns. I led the UX design efforts, collaborating with product managers and engineering to reimagine the returns feature.",
+      "My focus was on reducing frustration, creating an intuitive flow, and making sure returns matched the convenience Sam's Club shoppers expect. This is the story of transforming an essential but often overlooked part of the membership experience.",
+    ],
     sections: [
       {
-        heading: "Understanding the care team's mental model",
+        heading: "The problem",
         body: [
-          "I spent two days embedded with the care team, watching how they mentally prioritized messages — urgency, patient history, and message type all factored in, but none of it was visible in their shared inbox tool.",
+          "Sam's Club members struggled with a confusing, time-consuming returns process. It led to lost trust and unnecessary calls to customer support. Many users found the instructions unclear, and the options for in-store versus mail-in returns hard to navigate.",
         ],
       },
       {
-        heading: "Designing for triage, not inbox zero",
+        heading: "Research",
         body: [
-          "The core design move was replacing a flat inbox with a queue model: messages were auto-tagged by urgency and type, and the interface made the next-best action explicit rather than asking coordinators to scan and decide every time.",
-          "I designed the system to work well on a single monitor with keyboard shortcuts, since coordinators were handling upwards of 200 messages a day and every extra click compounded.",
+          "We used Baymard, an online repository specialising in e-commerce UX research. One finding stood out: on Amazon, people could see a concise refund summary with a timeline of key milestones. Information that clear makes it unlikely they'll need to contact a customer service agent about their return.",
         ],
-      },
-    ],
-    outcomes: [
-      "Care team handled 3x message volume with the same headcount",
-      "Average response time to urgent messages dropped from 47 to 9 minutes",
-      "Tool became the template for two other internal ops products at the company",
-    ],
-    nextSlug: "ledgerly-design-system",
-  },
-  {
-    slug: "ledgerly-design-system",
-    title: "Building a design system for a 40-engineer product org",
-    tagline:
-      "Took a fragmented component library from 30% to 92% adoption across five product teams.",
-    role: "Design Systems Lead",
-    year: "2022 — 2023",
-    company: "Ledgerly",
-    tags: ["Design systems", "B2B SaaS", "Cross-functional"],
-    cover: { variant: "system", tone: "slate" },
-    metrics: [
-      { value: "30→92%", label: "Component adoption" },
-      { value: "−35%", label: "UI build time" },
-      { value: "5", label: "Product teams aligned" },
-    ],
-    overview:
-      "Ledgerly's five product teams had each built their own version of common components — five different date pickers, four different empty states. I led the effort to consolidate them into a single design system engineers actually wanted to use.",
-    sections: [
-      {
-        heading: "Why adoption was the real problem",
-        body: [
-          "An earlier attempt at a design system had good components but low adoption — engineers found it faster to build their own than to figure out how to use what existed. I treated this as an adoption problem first and a component-quality problem second.",
+        images: [
+          {
+            src: "/images/returns-research.webp",
+            alt: "Baymard research example showing Amazon's refund summary with a milestone timeline",
+            width: 1600,
+            height: 1240,
+            caption: "Baymard research: a clear refund summary reduces the need for support.",
+          },
         ],
       },
       {
-        heading: "Designing the system, and the system for shipping it",
+        heading: "The solution",
         body: [
-          "I paired with a senior engineer for the entire project, co-designing every component's API alongside its visual design so implementation friction stayed low. We shipped in thin vertical slices — one component, documented and adopted in a real feature, before moving to the next — instead of a big upfront library.",
-          "I also set up a lightweight contribution process and office hours so other designers and engineers could propose additions, which turned the system into something teams felt ownership over rather than a mandate from above.",
+          "I designed a step-by-step guided returns feature that clarifies each stage and offers flexible options. People select items and reasons, choose how to return them, and see their estimated refund and timeline before confirming.",
+          "The new flow reduced confusion, made instructions actionable, and restored confidence in shopping with Sam's Club.",
+        ],
+        images: [
+          {
+            src: "/images/returns-mobile.webp",
+            alt: "Mobile web screens for selecting items to return and viewing order details",
+            width: 1600,
+            height: 2745,
+            caption: "Mobile web: choosing items to return, and order details with per-shipment status.",
+          },
+          {
+            src: "/images/returns-web.webp",
+            alt: "Desktop web returns review screen with refund summary",
+            width: 1600,
+            height: 1609,
+            caption: "Desktop web: review and start your return, with the refund estimate up front.",
+          },
         ],
       },
     ],
-    outcomes: [
-      "Component adoption rose from ~30% to 92% across five product teams",
-      "New feature UI build time dropped by an estimated 35%",
-      "System now maintained by a rotating group of 3 engineers and 2 designers",
+    learnings: [
+      "Clear, stepwise guidance removes anxiety from complex tasks.",
+      "User feedback surfaces pain points that analytics alone miss.",
+      "Cross-functional collaboration speeds up iterations and drives alignment.",
     ],
+    nextSlug: "volkswagen-service-booking",
   },
 ];
 

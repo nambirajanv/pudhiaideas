@@ -1,6 +1,6 @@
-# Portfolio — Nambirajan V
+# Portfolio — Nambirajan
 
-A senior product designer portfolio built with Next.js (App Router), TypeScript, and Tailwind CSS. Ships with placeholder content only — nothing here reflects real projects yet.
+A senior product designer portfolio built with Next.js (App Router), TypeScript, and Tailwind CSS. Content: Volkswagen (CARIAD) service booking and Sam's Club Mexico order tracking & returns case studies.
 
 ## Getting started
 
@@ -11,35 +11,20 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Making this yours
+## Editing content
 
 Everything content-related lives in one file: **`src/lib/data.ts`**.
 
-- `profile` — name, role, bio, email, resume link, social links
-- `stats`, `process` — hero numbers and "How I work" steps
-- `skills` — focus areas and tools
-- `experience` — work history timeline
-- `projects` — case studies, each rendered at `/work/[slug]`
+- `profile`: name, headline, intro, bio, portrait, email, plus optional `linkedinUrl` and `resumeUrl`. Buttons and links for these appear automatically once set.
+- `stats`, `lessons`, `community`: home page sections
+- `experience`, `education`, `beyondWork`: About page
+- `projects`: case studies, each rendered at `/work/[slug]`. Sections can include `images` with captions.
 
-Swap in your real copy there and the site updates everywhere it's used (home page, about page, case study pages, metadata).
+Images live in `public/images/` (WebP, ~1600px wide). To add one, drop the file there and reference it with its `width` and `height`.
 
-### Project covers
+### Résumé and LinkedIn
 
-Each project's cover is an illustrated UI mockup (`src/components/project-cover.tsx`), chosen by `cover.variant` (`ledger`, `onboarding`, `triage`, `system`) and tinted by `cover.tone` (`violet`, `sage`, `peach`, `slate`; colors in `globals.css`). They adapt to light/dark automatically.
-
-To use a real screenshot instead, add it to `public/` and swap `<ProjectCover />` for `<Image />` in `src/components/project-card.tsx` and `src/app/work/[slug]/page.tsx`.
-
-### Other content
-
-- `profile.headline` — hero headline in three parts; the middle word is set in accent italic
-- `profile.availability` — the status pill above the headline
-- `stats` — the four impact numbers under the hero
-- `process` — the four "How I work" steps
-- `project.metrics` — big headline numbers at the top of each case study
-
-### Résumé
-
-`profile.resumeUrl` points to `/resume.pdf`. Add a `resume.pdf` file to `public/` (or update the link) before deploying.
+Add `resume.pdf` to `public/` and set `profile.resumeUrl = "/resume.pdf"`. Set `profile.linkedinUrl` to your profile URL.
 
 ## Structure
 
@@ -53,6 +38,7 @@ src/app/globals.css    color tokens (light/dark) + typography
 
 ## Design notes
 
+- On Vercel, `metadataBase` uses `VERCEL_PROJECT_PRODUCTION_URL` automatically.
 - Typography pairs Fraunces (display/serif headings) with Inter (body/UI).
 - Color tokens are defined as CSS variables in `globals.css` for light/dark, with a theme toggle in the header (persisted to `localStorage`).
 - Case studies follow a fixed template: hero → meta → cover → overview → narrative sections → outcomes → next project.

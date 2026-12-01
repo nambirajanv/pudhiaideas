@@ -4,8 +4,8 @@ import { Reveal } from "@/components/reveal";
 import { profile } from "@/lib/data";
 
 export function ContactCta({
-  title = "Have a hard problem worth designing for?",
-  body = "I'm always up for a conversation about product, craft, or the occasional spreadsheet that deserves to become something people love using.",
+  title = "I'd love to hear from you.",
+  body = "Let's share ideas and discuss ways to collaborate, whether it's a product challenge, a design role, or a community event in Berlin.",
 }: {
   title?: string;
   body?: string;
@@ -25,12 +25,24 @@ export function ContactCta({
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <CopyEmail email={profile.email} />
-            <a
-              href={profile.resumeUrl}
-              className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-            >
-              Download résumé
-            </a>
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+              >
+                Download résumé
+              </a>
+            )}
+            {profile.linkedinUrl && (
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+              >
+                LinkedIn ↗
+              </a>
+            )}
           </div>
         </Reveal>
       </Container>

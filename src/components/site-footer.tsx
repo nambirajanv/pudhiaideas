@@ -1,5 +1,5 @@
 import { Container } from "@/components/container";
-import { profile } from "@/lib/data";
+import { profile, social } from "@/lib/data";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -11,7 +11,7 @@ export function SiteFooter() {
           © {year} {profile.name}. Built with care in {profile.location}.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          {profile.social.map((link) => (
+          {social.map((link) => (
             <a
               key={link.label}
               href={link.href}
