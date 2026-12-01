@@ -19,12 +19,12 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="group inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+      className="group btn btn-primary"
     >
       <span>{email}</span>
       <span
         aria-live="polite"
-        className="rounded-full bg-background/15 px-2 py-0.5 text-xs"
+        className="rounded bg-background/15 px-1.5 py-0.5 text-[11px]"
       >
         {copied ? "Copied ✓" : "Copy"}
       </span>

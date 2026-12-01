@@ -5,8 +5,8 @@ export default function NotFound() {
   return (
     <section className="py-32 sm:py-44">
       <Container>
-        <p className="font-display text-sm italic text-accent">404</p>
-        <h1 className="mt-4 max-w-2xl font-display text-4xl font-medium tracking-tight text-balance sm:text-6xl">
+        <p className="index-num">404</p>
+        <h1 className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl">
           This page is an unhandled edge case.
         </h1>
         <p className="mt-5 max-w-md text-lg text-muted">
@@ -15,7 +15,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-10 inline-block rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+          className="mt-10 btn btn-primary"
         >
           Back to home
         </Link>

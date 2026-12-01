@@ -15,28 +15,31 @@ export default function Home() {
       {/* Hero */}
       <section className="pt-20 pb-16 sm:pt-32 sm:pb-24">
         <Container>
-          <p className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-border px-3.5 py-1.5 text-sm text-muted">
+          <p className="animate-fade-up inline-flex items-center gap-2.5 rounded-lg border border-border px-3 py-1.5 font-mono text-xs text-muted">
             <span className="pulse-dot relative size-2 rounded-full bg-emerald-500 text-emerald-500" />
             {profile.status}
           </p>
-          <h1 className="animate-fade-up mt-8 max-w-4xl font-display text-5xl font-medium leading-[1.02] tracking-tight text-balance sm:text-7xl [animation-delay:60ms]">
-            {lead} <span className="italic text-accent">{em}</span>
+          <h1 className="animate-fade-up mt-8 max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-6xl [animation-delay:60ms]">
+            {lead} <span className="text-accent">{em}</span>
             {tail}
           </h1>
           <p className="animate-fade-up mt-7 max-w-xl text-lg leading-relaxed text-muted [animation-delay:140ms]">
             {profile.intro}
           </p>
+          <p className="animate-fade-up mt-4 font-mono text-xs text-muted-2 [animation-delay:160ms]">
+            {profile.origin}
+          </p>
           <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-4 [animation-delay:200ms]">
             <a
               href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              className="group btn btn-primary"
             >
               See selected work
               <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </a>
             <Link
               href="/about"
-              className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+              className="btn btn-secondary"
             >
               About me
             </Link>
@@ -46,7 +49,7 @@ export default function Home() {
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-4xl font-medium tracking-tight tabular-nums">
+                <dd className="font-display text-3xl font-semibold tracking-[-0.03em] tabular-nums sm:text-4xl">
                   {s.value}
                 </dd>
                 <dd className="mt-1 text-sm text-muted">{s.label}</dd>
@@ -61,8 +64,8 @@ export default function Home() {
         <Container>
           <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-medium tracking-wide text-accent">Selected work</p>
-              <h2 className="mt-3 font-display text-4xl font-medium tracking-tight">
+              <p className="eyebrow">Selected work</p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.025em]">
                 Case studies
               </h2>
             </div>
@@ -90,15 +93,15 @@ export default function Home() {
       <section className="border-t border-border bg-card py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="text-sm font-medium tracking-wide text-accent">What I&apos;ve learned</p>
-            <h2 className="mt-3 font-display text-4xl font-medium tracking-tight text-balance">
+            <p className="eyebrow">What I&apos;ve learned</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] text-balance">
               Lessons from the projects that shaped how I design.
             </h2>
           </Reveal>
           <ol className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {lessons.map((step, i) => (
               <Reveal as="li" key={step.title} delay={i * 80}>
-                <span className="font-display text-sm italic text-accent">
+                <span className="index-num">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 border-t border-border pt-4 text-lg font-medium">
@@ -112,7 +115,7 @@ export default function Home() {
             {[...skills.focus, ...skills.tools].map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-border bg-background px-3 py-1.5 text-sm text-muted"
+                className="chip bg-background"
               >
                 {item}
               </span>
@@ -135,8 +138,8 @@ export default function Home() {
             />
           </Reveal>
           <Reveal delay={100}>
-            <p className="text-sm font-medium tracking-wide text-accent">Community</p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+            <p className="eyebrow">Community</p>
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.025em] sm:text-3xl text-balance">
               {community.title}
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted">{community.body}</p>
@@ -148,7 +151,7 @@ export default function Home() {
       <section className="border-t border-border py-20 sm:py-28">
         <Container>
           <Reveal className="flex items-end justify-between gap-4">
-            <h2 className="font-display text-4xl font-medium tracking-tight">Experience</h2>
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em]">Experience</h2>
             <Link href="/about" className="text-sm font-medium text-accent hover:underline">
               Full story →
             </Link>

@@ -48,7 +48,7 @@ const Arrow = ({ back = false, className = "size-4" }: { back?: boolean; classNa
 function SideLabel({ children }: { children: React.ReactNode }) {
   return (
     <div className="hidden sm:block">
-      <p className="sticky top-24 text-sm font-medium uppercase tracking-wide text-muted-2">
+      <p className="sticky top-24 label">
         {children}
       </p>
     </div>
@@ -81,10 +81,10 @@ export default async function CaseStudyPage({
             All work
           </Link>
 
-          <p className="animate-fade-up mt-8 text-sm font-medium tracking-wide text-accent">
+          <p className="animate-fade-up mt-8 eyebrow">
             {project.company}
           </p>
-          <h1 className="animate-fade-up mt-3 max-w-3xl font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl [animation-delay:60ms]">
+          <h1 className="animate-fade-up mt-3 max-w-3xl font-display text-3xl font-semibold leading-[1.15] tracking-[-0.025em] text-balance sm:text-[2.75rem] [animation-delay:60ms]">
             {project.title}
           </h1>
           <p className="animate-fade-up mt-5 max-w-2xl text-lg leading-relaxed text-muted [animation-delay:100ms]">
@@ -128,12 +128,12 @@ export default async function CaseStudyPage({
 
       <section className="border-t border-border py-14">
         <Container>
-          <p className="text-sm font-medium uppercase tracking-wide text-muted-2">Impact</p>
+          <p className="label">Impact</p>
           <dl className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-3">
             {project.metrics.map((m, i) => (
               <Reveal key={m.label} delay={i * 80}>
                 <dt className="sr-only">{m.label}</dt>
-                <dd className="font-display text-5xl font-medium tracking-tight text-accent tabular-nums">
+                <dd className="font-display text-4xl font-semibold tracking-[-0.03em] text-accent tabular-nums sm:text-5xl">
                   {m.value}
                 </dd>
                 <dd className="mt-2 max-w-[16rem] text-sm text-muted">{m.label}</dd>
@@ -149,7 +149,7 @@ export default async function CaseStudyPage({
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-[200px_1fr] sm:gap-16">
               <SideLabel>{section.heading}</SideLabel>
               <Reveal className="max-w-2xl space-y-4">
-                <h2 className="font-display text-2xl font-medium tracking-tight sm:hidden">
+                <h2 className="font-display text-xl font-semibold tracking-[-0.02em] sm:hidden">
                   {section.heading}
                 </h2>
                 {section.body.map((paragraph) => (
@@ -161,7 +161,7 @@ export default async function CaseStudyPage({
                   <ol className="space-y-3 pt-2">
                     {section.list.map((item, i) => (
                       <li key={item} className="flex gap-4 text-[17px] leading-relaxed">
-                        <span className="font-display italic text-accent">
+                        <span className="index-num">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-muted">{item}</span>
@@ -187,11 +187,11 @@ export default async function CaseStudyPage({
           className={`grid grid-cols-1 gap-12 ${project.nextSteps ? "md:grid-cols-2" : ""}`}
         >
           <Reveal>
-            <h2 className="font-display text-2xl font-medium tracking-tight">Learnings</h2>
+            <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Learnings</h2>
             <ol className="mt-6 space-y-4">
               {project.learnings.map((item, i) => (
                 <li key={item} className="flex gap-4 text-[16px] leading-relaxed">
-                  <span className="font-display italic text-accent">
+                  <span className="index-num">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span>{item}</span>
@@ -201,11 +201,11 @@ export default async function CaseStudyPage({
           </Reveal>
           {project.nextSteps && (
             <Reveal delay={100}>
-              <h2 className="font-display text-2xl font-medium tracking-tight">Next steps</h2>
+              <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Next steps</h2>
               <ol className="mt-6 space-y-4">
                 {project.nextSteps.map((item, i) => (
                   <li key={item} className="flex gap-4 text-[16px] leading-relaxed">
-                    <span className="font-display italic text-accent">
+                    <span className="index-num">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="text-muted">{item}</span>
@@ -220,12 +220,12 @@ export default async function CaseStudyPage({
       {nextProject && (
         <section className="border-t border-border py-16 sm:py-24">
           <Container>
-            <p className="text-sm font-medium uppercase tracking-wide text-muted-2">
+            <p className="label">
               Next case study
             </p>
             <Link
               href={`/work/${nextProject.slug}`}
-              className="group mt-4 inline-flex items-baseline gap-3 font-display text-3xl font-medium tracking-tight text-balance transition-colors hover:text-accent sm:text-4xl"
+              className="group mt-4 inline-flex items-baseline gap-3 font-display text-2xl font-semibold tracking-[-0.025em] sm:text-3xl text-balance transition-colors hover:text-accent"
             >
               {nextProject.title}
               <Arrow className="size-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />

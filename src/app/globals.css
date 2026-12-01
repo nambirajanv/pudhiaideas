@@ -1,40 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f4;
-  --foreground: #17140f;
-  --muted: #6b6459;
-  --muted-2: #948c7d;
-  --border: #e6e1d6;
-  --card: #f2efe7;
-  --accent: #c2530e;
-  --accent-foreground: #fff7ed;
-  --ring: #c2530e;
+  --background: #ffffff;
+  --foreground: #0f1419;
+  --muted: #545e6b;
+  --muted-2: #8a94a3;
+  --border: #e7eaee;
+  --card: #f6f8fa;
+  --accent: #3a6ea5;
+  --accent-foreground: #ffffff;
+  --ring: #3a6ea5;
 }
 
 :root[data-theme="dark"] {
-  --background: #100f0d;
-  --foreground: #f4f1ea;
-  --muted: #a39d90;
-  --muted-2: #756e60;
-  --border: #2a271f;
-  --card: #191713;
-  --accent: #ef8447;
-  --accent-foreground: #1a0f06;
-  --ring: #ef8447;
+  --background: #0c0f14;
+  --foreground: #e8ecf1;
+  --muted: #a0a9b6;
+  --muted-2: #6c7684;
+  --border: #222832;
+  --card: #131820;
+  --accent: #8cb4e6;
+  --accent-foreground: #0c0f14;
+  --ring: #8cb4e6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --background: #100f0d;
-    --foreground: #f4f1ea;
-    --muted: #a39d90;
-    --muted-2: #756e60;
-    --border: #2a271f;
-    --card: #191713;
-    --accent: #ef8447;
-    --accent-foreground: #1a0f06;
-    --ring: #ef8447;
+    --background: #0c0f14;
+    --foreground: #e8ecf1;
+    --muted: #a0a9b6;
+    --muted-2: #6c7684;
+    --border: #222832;
+    --card: #131820;
+    --accent: #8cb4e6;
+    --accent-foreground: #0c0f14;
+    --ring: #8cb4e6;
   }
 }
 
@@ -49,7 +49,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-inter);
+  --font-mono: var(--font-space-mono);
 }
 
 * {
@@ -123,4 +124,29 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .animate-fade-up, .pulse-dot::after { animation: none; }
+}
+
+/* ---------- Shared UI primitives ---------- */
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[13px] font-bold text-accent;
+  }
+  .label {
+    @apply font-mono text-xs font-bold text-muted-2;
+  }
+  .index-num {
+    @apply font-mono text-xs font-bold text-accent tabular-nums;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-mono text-[13px] font-bold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-foreground text-background hover:bg-accent hover:text-accent-foreground;
+  }
+  .btn-secondary {
+    @apply border border-border hover:border-accent hover:text-accent;
+  }
+  .chip {
+    @apply rounded-md border border-border px-2.5 py-1 font-mono text-xs text-muted;
+  }
 }

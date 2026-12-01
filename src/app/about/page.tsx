@@ -19,8 +19,8 @@ export default function AboutPage() {
     <>
       <section className="pt-20 pb-14 sm:pt-28">
         <Container>
-          <p className="animate-fade-up text-sm font-medium tracking-wide text-accent">About me</p>
-          <h1 className="animate-fade-up mt-5 max-w-3xl font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-6xl [animation-delay:60ms]">
+          <p className="animate-fade-up eyebrow">About me</p>
+          <h1 className="animate-fade-up mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-balance sm:text-5xl [animation-delay:60ms]">
             {profile.aboutHeadline}
           </h1>
         </Container>
@@ -51,14 +51,14 @@ export default function AboutPage() {
             </figure>
 
             <div>
-              <h3 className="text-sm font-medium uppercase tracking-wide text-muted-2">Based in</h3>
+              <h3 className="label">Based in</h3>
               <p className="mt-2 font-medium">{profile.location}</p>
             </div>
             <div>
-              <h3 className="text-sm font-medium uppercase tracking-wide text-muted-2">Focus areas</h3>
+              <h3 className="label">Focus areas</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {[...skills.focus, ...skills.tools].map((item) => (
-                  <li key={item} className="rounded-full border border-border px-3 py-1.5 text-sm">
+                  <li key={item} className="chip">
                     {item}
                   </li>
                 ))}
@@ -71,12 +71,12 @@ export default function AboutPage() {
       <section className="border-t border-border py-20 sm:py-28">
         <Container>
           <Reveal>
-            <h2 className="font-display text-4xl font-medium tracking-tight">Experience</h2>
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em]">Experience</h2>
           </Reveal>
           <ExperienceList />
 
           <Reveal className="mt-20">
-            <h2 className="font-display text-4xl font-medium tracking-tight">Education</h2>
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em]">Education</h2>
           </Reveal>
           <ol className="mt-10 border-t border-border">
             {education.map((e, i) => (
@@ -98,8 +98,8 @@ export default function AboutPage() {
       <section className="border-t border-border bg-card py-20 sm:py-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <p className="text-sm font-medium tracking-wide text-accent">{beyondWork.title}</p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+            <p className="eyebrow">{beyondWork.title}</p>
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.025em] sm:text-3xl text-balance">
               Videos, blog posts, and a very persistent owl.
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-muted">{beyondWork.body}</p>

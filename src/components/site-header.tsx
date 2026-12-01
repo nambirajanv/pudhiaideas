@@ -15,14 +15,14 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-display text-[17px] font-medium tracking-tight"
+          className="flex items-center gap-2.5 font-mono text-sm font-bold"
         >
-          <span className="flex size-7 items-center justify-center rounded-full bg-foreground text-[11px] font-sans font-semibold tracking-normal text-background">
+          <span className="flex size-7 items-center justify-center rounded-md bg-foreground text-xs font-bold text-background">
             {profile.initials}
           </span>
           <span className="hidden sm:inline">{profile.name}</span>
         </Link>
-        <nav className="flex items-center gap-5 text-sm text-foreground/70 sm:gap-8">
+        <nav className="flex items-center gap-5 font-mono text-[13px] text-muted sm:gap-8">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -36,7 +36,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="hidden rounded-full border border-border px-4 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent md:inline-block"
+            className="hidden rounded-lg border border-border px-3.5 py-1.5 font-mono text-[13px] font-bold transition-colors hover:border-accent hover:text-accent md:inline-block"
           >
             Say hello
           </a>

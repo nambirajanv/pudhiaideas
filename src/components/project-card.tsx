@@ -27,7 +27,7 @@ export function ProjectCard({
         </span>
         <span>{project.platform}</span>
       </div>
-      <h3 className={`mt-2 font-display ${featured ? "text-2xl md:text-3xl" : "text-2xl"} font-medium leading-snug tracking-tight text-balance transition-colors group-hover:text-accent`}>
+      <h3 className={`mt-2 font-display ${featured ? "text-xl md:text-2xl" : "text-xl"} font-semibold leading-snug tracking-[-0.02em] text-balance transition-colors group-hover:text-accent`}>
         {project.title}
       </h3>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">
@@ -35,7 +35,7 @@ export function ProjectCard({
       </p>
       <div className="mt-4 flex flex-wrap gap-2 text-xs text-muted">
         {project.tags.slice(0, 3).map((tag) => (
-          <span key={tag} className="rounded-full border border-border px-2.5 py-1">
+          <span key={tag} className="chip">
             {tag}
           </span>
         ))}

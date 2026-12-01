@@ -50,6 +50,7 @@ export const profile = {
     "Hello! I'm Nambirajan. I've designed for companies of every size — global brands like Volkswagen and Walmart, and startups like Paytm. I also help run UXDX Berlin city chapter events.",
   tagline:
     "Senior Product Designer in Berlin, designing user-friendly interfaces that scale — for Volkswagen Group, Walmart and Paytm.",
+  origin: "Worked in Noida & Bengaluru · usability-tested in Mexico City · based in Berlin since 2022",
   aboutHeadline: "Designer, dad, quizzer. Currently living and working in Berlin.",
   longBio: [
     "I have been designing apps and digital experiences for startups and established brands since the days when Adobe Illustrator was used to design mobile apps. Then we moved to Sketch, and now it's all a Figma-nt of your imagination.",

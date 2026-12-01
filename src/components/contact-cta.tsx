@@ -14,10 +14,10 @@ export function ContactCta({
     <section id="contact" className="scroll-mt-20 border-t border-border py-24 sm:py-32">
       <Container>
         <Reveal className="max-w-3xl">
-          <p className="text-sm font-medium tracking-wide text-accent">
+          <p className="eyebrow">
             Let&apos;s talk
           </p>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-6xl">
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-balance sm:text-5xl">
             {title}
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
@@ -28,7 +28,7 @@ export function ContactCta({
             {profile.resumeUrl && (
               <a
                 href={profile.resumeUrl}
-                className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                className="btn btn-secondary"
               >
                 Download résumé
               </a>
@@ -38,7 +38,7 @@ export function ContactCta({
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                className="btn btn-secondary"
               >
                 LinkedIn ↗
               </a>
