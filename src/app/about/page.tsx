@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
-import { profile, experience, skills } from "@/lib/data";
+import { ExperienceList } from "@/components/experience-list";
+import { ContactCta } from "@/components/contact-cta";
+import { profile, skills } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: `About — ${profile.name}`,
@@ -91,47 +93,14 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl font-medium tracking-tight">
             Experience
           </h2>
-          <div className="mt-10 divide-y divide-border border-y border-border">
-            {experience.map((job) => (
-              <div
-                key={job.company}
-                className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[1fr_1.3fr_2fr] sm:items-baseline sm:gap-6"
-              >
-                <span className="text-sm text-muted">{job.period}</span>
-                <div>
-                  <p className="font-medium">{job.role}</p>
-                  <p className="text-sm text-muted">{job.company}</p>
-                </div>
-                <p className="text-[15px] leading-relaxed text-muted">
-                  {job.summary}
-                </p>
-              </div>
-            ))}
-          </div>
+          <ExperienceList />
         </Container>
       </section>
 
-      <section className="py-20 sm:py-28">
-        <Container>
-          <div className="rounded-3xl border border-border bg-card px-8 py-16 text-center sm:px-16">
-            <h2 className="font-display text-3xl font-medium tracking-tight text-balance sm:text-4xl">
-              Let&apos;s talk about your product.
-            </h2>
-            <p className="mx-auto mt-4 max-w-md text-muted">
-              Open to senior/lead product design roles and select
-              consulting engagements.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={`mailto:${profile.email}`}
-                className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
-              >
-                {profile.email}
-              </a>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <ContactCta
+        title="Let's talk about your product."
+        body="Open to senior and lead product design roles, and a few select consulting engagements each year."
+      />
     </>
   );
 }

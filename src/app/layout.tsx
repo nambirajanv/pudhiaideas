@@ -38,6 +38,7 @@ const themeInitScript = `
 (function () {
   try {
     var stored = localStorage.getItem("theme");
+    document.documentElement.classList.add("js");
     if (stored === "light" || stored === "dark") {
       document.documentElement.setAttribute("data-theme", stored);
     }

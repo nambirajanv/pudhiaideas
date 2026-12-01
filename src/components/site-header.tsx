@@ -11,15 +11,18 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-md">
+      <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-display text-[17px] font-medium tracking-tight"
+          className="flex items-center gap-2.5 font-display text-[17px] font-medium tracking-tight"
         >
-          {profile.name}
+          <span className="flex size-7 items-center justify-center rounded-full bg-foreground text-[11px] font-sans font-semibold tracking-normal text-background">
+            {profile.initials}
+          </span>
+          <span className="hidden sm:inline">{profile.name}</span>
         </Link>
-        <nav className="hidden items-center gap-8 text-sm text-foreground/70 sm:flex">
+        <nav className="flex items-center gap-5 text-sm text-foreground/70 sm:gap-8">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -33,7 +36,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="hidden rounded-full border border-border px-4 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent sm:inline-block"
+            className="hidden rounded-full border border-border px-4 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent md:inline-block"
           >
             Say hello
           </a>

@@ -93,3 +93,70 @@ body {
 .animate-fade-up {
   animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ---------- Cover tints (light) ---------- */
+.tone-violet { --tone-bg: #ebe7f4; --tone-ink: #6b52c7; }
+.tone-sage   { --tone-bg: #e2ece5; --tone-ink: #2f7d5b; }
+.tone-peach  { --tone-bg: #f5e6d8; --tone-ink: #c2530e; }
+.tone-slate  { --tone-bg: #e4e6ea; --tone-ink: #3f4b5e; }
+
+:root[data-theme="dark"] .tone-violet { --tone-bg: #1d1a28; --tone-ink: #a491f0; }
+:root[data-theme="dark"] .tone-sage   { --tone-bg: #16211b; --tone-ink: #6cc49c; }
+:root[data-theme="dark"] .tone-peach  { --tone-bg: #241911; --tone-ink: #ef8447; }
+:root[data-theme="dark"] .tone-slate  { --tone-bg: #1a1d22; --tone-ink: #9fb0c8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tone-violet { --tone-bg: #1d1a28; --tone-ink: #a491f0; }
+  :root:not([data-theme="light"]) .tone-sage   { --tone-bg: #16211b; --tone-ink: #6cc49c; }
+  :root:not([data-theme="light"]) .tone-peach  { --tone-bg: #241911; --tone-ink: #ef8447; }
+  :root:not([data-theme="light"]) .tone-slate  { --tone-bg: #1a1d22; --tone-ink: #9fb0c8; }
+}
+
+/* ---------- Mockup primitives used inside cover SVGs ---------- */
+.m-paper { fill: var(--background); }
+.m-line { stroke: var(--border); stroke-width: 1.5; }
+.m-faint { fill: var(--border); }
+.m-muted { fill: var(--muted-2); opacity: 0.55; }
+.m-ink { fill: var(--tone-ink); }
+.m-ink-line { stroke: var(--tone-ink); stroke-width: 1.5; }
+.m-ink-stroke { stroke: var(--tone-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.m-tint { fill: var(--tone-ink); fill-opacity: 0.1; }
+.m-shadow { filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.08)); }
+
+.cover-art .float {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .cover-art .float {
+  transform: translateY(-8px);
+}
+
+/* ---------- Scroll reveal (only when JS is running) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Availability pulse ---------- */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-fade-up, .pulse-dot::after { animation: none; }
+  .group:hover .cover-art .float { transform: none; }
+}

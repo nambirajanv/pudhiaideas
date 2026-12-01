@@ -1,205 +1,134 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { ProjectCard } from "@/components/project-card";
-import { profile, projects, experience, skills } from "@/lib/data";
+import { Reveal } from "@/components/reveal";
+import { ExperienceList } from "@/components/experience-list";
+import { ContactCta } from "@/components/contact-cta";
+import { profile, projects, skills, stats, process } from "@/lib/data";
 
 export default function Home() {
+  const [lead, em, tail] = profile.headline;
+
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-24 pb-20 sm:pt-32 sm:pb-28">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex justify-center blur-3xl"
-        >
-          <div className="h-72 w-[36rem] rounded-full bg-accent/20" />
-        </div>
+      <section className="pt-20 pb-16 sm:pt-32 sm:pb-24">
         <Container>
-          <p className="animate-fade-up text-sm font-medium tracking-wide text-accent">
-            {profile.role} · {profile.location}
+          <p className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-border px-3.5 py-1.5 text-sm text-muted">
+            <span className="pulse-dot relative size-2 rounded-full bg-emerald-500 text-emerald-500" />
+            {profile.availability}
           </p>
-          <h1 className="animate-fade-up mt-5 max-w-3xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-balance sm:text-6xl">
-            {profile.tagline}
+          <h1 className="animate-fade-up mt-8 max-w-4xl font-display text-5xl font-medium leading-[1.02] tracking-tight text-balance sm:text-7xl [animation-delay:60ms]">
+            {lead} <span className="pr-1 italic text-accent">{em}</span> {tail}
           </h1>
-          <p className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted [animation-delay:120ms]">
-            {profile.shortBio}
+          <p className="animate-fade-up mt-7 max-w-xl text-lg leading-relaxed text-muted [animation-delay:140ms]">
+            {profile.intro}
           </p>
-          <div className="animate-fade-up mt-9 flex flex-wrap items-center gap-4 [animation-delay:200ms]">
+          <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-4 [animation-delay:200ms]">
             <a
               href="#work"
-              className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
             >
-              View selected work
+              See selected work
+              <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </a>
-            <a
-              href={`mailto:${profile.email}`}
+            <Link
+              href="/about"
               className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
             >
-              Get in touch
-            </a>
+              About me
+            </Link>
           </div>
+
+          <dl className="animate-fade-up mt-20 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 sm:grid-cols-4 [animation-delay:280ms]">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-4xl font-medium tracking-tight tabular-nums">
+                  {s.value}
+                </dd>
+                <dd className="mt-1 text-sm text-muted">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
       {/* Selected work */}
-      <section id="work" className="scroll-mt-20 py-16 sm:py-24">
+      <section id="work" className="scroll-mt-20 border-t border-border py-20 sm:py-28">
         <Container>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-display text-3xl font-medium tracking-tight">
-                Selected work
+              <p className="text-sm font-medium tracking-wide text-accent">Selected work</p>
+              <h2 className="mt-3 font-display text-4xl font-medium tracking-tight">
+                Case studies
               </h2>
-              <p className="mt-2 max-w-md text-muted">
-                A few projects I&apos;m proud of — spanning fintech,
-                healthtech, and the design systems that hold products
-                together.
-              </p>
             </div>
-            <Link
-              href="/about"
-              className="text-sm font-medium text-accent hover:underline"
-            >
-              More about my process →
-            </Link>
-          </div>
+            <p className="max-w-sm text-muted">
+              Fintech, healthtech, and the design systems that hold products
+              together. Each one starts with a problem, not a screen.
+            </p>
+          </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
             {projects.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={index}
-                size={index === 0 ? "large" : "default"}
-              />
+              <Reveal key={project.slug} delay={(index % 2) * 100}>
+                <ProjectCard project={project} index={index} />
+              </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* About + skills snippet */}
-      <section className="border-t border-border py-16 sm:py-24">
-        <Container className="grid grid-cols-1 gap-12 sm:grid-cols-[1.2fr_1fr]">
-          <div>
-            <h2 className="font-display text-3xl font-medium tracking-tight">
-              A little about how I work
+      {/* Process */}
+      <section className="border-t border-border bg-card py-20 sm:py-28">
+        <Container>
+          <Reveal className="max-w-2xl">
+            <p className="text-sm font-medium tracking-wide text-accent">How I work</p>
+            <h2 className="mt-3 font-display text-4xl font-medium tracking-tight text-balance">
+              The best decisions rarely come from the design tool.
             </h2>
-            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-muted">
-              {profile.longBio.slice(0, 2).map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
-            </div>
-            <Link
-              href="/about"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
-            >
-              Read my full story
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="size-4"
+          </Reveal>
+          <ol className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {process.map((step, i) => (
+              <Reveal as="li" key={step.title} delay={i * 80}>
+                <span className="font-display text-sm italic text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 border-t border-border pt-4 text-lg font-medium">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{step.body}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal className="mt-16 flex flex-wrap gap-2">
+            {[...skills.focus, ...skills.tools].map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-border bg-background px-3 py-1.5 text-sm text-muted"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M5 12h14M13 6l6 6-6 6"
-                />
-              </svg>
-            </Link>
-          </div>
-
-          <div className="space-y-10">
-            <div>
-              <h3 className="text-sm font-medium uppercase tracking-wide text-muted-2">
-                Focus areas
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {skills.focus.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-border px-3 py-1.5 text-sm"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium uppercase tracking-wide text-muted-2">
-                Tools
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {skills.tools.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-border px-3 py-1.5 text-sm"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+                {item}
+              </span>
+            ))}
+          </Reveal>
         </Container>
       </section>
 
       {/* Experience */}
-      <section className="border-t border-border py-16 sm:py-24">
+      <section className="border-t border-border py-20 sm:py-28">
         <Container>
-          <h2 className="font-display text-3xl font-medium tracking-tight">
-            Experience
-          </h2>
-          <div className="mt-10 divide-y divide-border border-y border-border">
-            {experience.map((job) => (
-              <div
-                key={job.company}
-                className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[1fr_1.3fr_2fr] sm:items-baseline sm:gap-6"
-              >
-                <span className="text-sm text-muted">{job.period}</span>
-                <div>
-                  <p className="font-medium">{job.role}</p>
-                  <p className="text-sm text-muted">{job.company}</p>
-                </div>
-                <p className="text-[15px] leading-relaxed text-muted">
-                  {job.summary}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Reveal className="flex items-end justify-between gap-4">
+            <h2 className="font-display text-4xl font-medium tracking-tight">Experience</h2>
+            <Link href="/about" className="text-sm font-medium text-accent hover:underline">
+              Full story →
+            </Link>
+          </Reveal>
+          <ExperienceList />
         </Container>
       </section>
 
-      {/* Contact CTA */}
-      <section id="contact" className="scroll-mt-20 py-20 sm:py-28">
-        <Container>
-          <div className="rounded-3xl border border-border bg-card px-8 py-16 text-center sm:px-16">
-            <h2 className="font-display text-3xl font-medium tracking-tight text-balance sm:text-4xl">
-              Working on something that needs a design partner?
-            </h2>
-            <p className="mx-auto mt-4 max-w-md text-muted">
-              I&apos;m always up for a conversation about product, craft, or
-              the occasional spreadsheet turned into something people love
-              using.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={`mailto:${profile.email}`}
-                className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
-              >
-                {profile.email}
-              </a>
-              <a
-                href={profile.resumeUrl}
-                className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-              >
-                Download résumé
-              </a>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <ContactCta />
     </>
   );
 }

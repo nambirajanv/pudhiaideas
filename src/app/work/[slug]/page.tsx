@@ -2,6 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
+import { ProjectCover } from "@/components/project-cover";
+import { ReadingProgress } from "@/components/reading-progress";
+import { Reveal } from "@/components/reveal";
 import { getProjectBySlug, projects, profile } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -33,10 +36,11 @@ export default async function CaseStudyPage({
 
   const nextProject = project.nextSlug
     ? getProjectBySlug(project.nextSlug)
-    : undefined;
+    : projects.find((p) => p.slug !== project.slug);
 
   return (
     <>
+      <ReadingProgress />
       <section className="pt-16 pb-10 sm:pt-24">
         <Container>
           <Link
@@ -90,9 +94,9 @@ export default async function CaseStudyPage({
 
       <section className="pb-4">
         <Container>
-          <div
-            className={`aspect-[16/8] w-full rounded-2xl bg-gradient-to-br ${project.cover.className}`}
-          />
+          <div className="animate-fade-up overflow-hidden rounded-2xl border border-border [animation-delay:220ms]">
+            <ProjectCover project={project} className="aspect-[16/9] sm:aspect-[16/8]" />
+          </div>
         </Container>
       </section>
 
@@ -109,6 +113,22 @@ export default async function CaseStudyPage({
         </Container>
       </section>
 
+      <section className="border-t border-border py-14">
+        <Container>
+          <dl className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+            {project.metrics.map((m, i) => (
+              <Reveal key={m.label} delay={i * 80}>
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="font-display text-5xl font-medium tracking-tight text-accent tabular-nums">
+                  {m.value}
+                </dd>
+                <dd className="mt-2 text-sm text-muted">{m.label}</dd>
+              </Reveal>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
       {project.sections.map((section) => (
         <section key={section.heading} className="border-t border-border py-16">
           <Container className="grid grid-cols-1 gap-8 sm:grid-cols-[220px_1fr] sm:gap-16">
@@ -117,7 +137,7 @@ export default async function CaseStudyPage({
                 {section.heading}
               </h2>
             </div>
-            <div className="max-w-2xl space-y-4">
+            <Reveal className="max-w-2xl space-y-4">
               <h2 className="font-display text-2xl font-medium tracking-tight sm:hidden">
                 {section.heading}
               </h2>
@@ -129,7 +149,7 @@ export default async function CaseStudyPage({
                   {paragraph}
                 </p>
               ))}
-            </div>
+            </Reveal>
           </Container>
         </section>
       ))}
@@ -140,13 +160,18 @@ export default async function CaseStudyPage({
             Outcomes
           </h2>
           <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {project.outcomes.map((outcome) => (
-              <li
+            {project.outcomes.map((outcome, i) => (
+              <Reveal
+                as="li"
                 key={outcome}
+                delay={i * 80}
                 className="rounded-2xl border border-border bg-card p-6 text-[15px] leading-relaxed"
               >
+                <span className="mb-3 block font-display text-sm italic text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {outcome}
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Container>

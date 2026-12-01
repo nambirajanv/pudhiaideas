@@ -9,6 +9,8 @@ export type CaseStudySection = {
   body: string[];
 };
 
+export type CoverVariant = "ledger" | "onboarding" | "triage" | "system";
+
 export type Project = {
   slug: string;
   title: string;
@@ -18,8 +20,13 @@ export type Project = {
   company: string;
   tags: string[];
   cover: {
-    className: string; // gradient used as an image placeholder
+    /** Illustrated UI mockup used as the cover. Swap for a real image later. */
+    variant: CoverVariant;
+    /** Soft background tint, defined in globals.css (.tone-*) */
+    tone: "violet" | "sage" | "peach" | "slate";
   };
+  /** Headline numbers shown big at the top of the case study */
+  metrics: { value: string; label: string }[];
   overview: string;
   sections: CaseStudySection[];
   outcomes: string[];
@@ -33,6 +40,10 @@ export const profile = {
   location: "Bengaluru, India",
   tagline:
     "I design product experiences that make complex software feel obvious — for fintech, B2B SaaS, and platform teams shipping at scale.",
+  headline: ["I make complex software", "feel", "obvious."],
+  intro:
+    "I'm Nambirajan, a senior product designer with 8+ years across fintech, B2B SaaS and design systems. I work end to end, from research to the last edge case in engineering handoff.",
+  availability: "Open to senior & lead roles",
   shortBio:
     "Senior Product Designer with 8+ years turning ambiguous 0→1 problems and messy legacy systems into products people actually enjoy using. I work end to end — research, systems thinking, interaction design, and the messy handoff into engineering — and I care as much about the 3am edge case as the pixel-perfect hero shot.",
   longBio: [
@@ -48,9 +59,35 @@ export const profile = {
     { label: "LinkedIn", href: "https://linkedin.com/in/nambirajan" },
     { label: "Twitter / X", href: "https://twitter.com/nambirajan" },
     { label: "Dribbble", href: "https://dribbble.com/nambirajan" },
-    { label: "Readésumé", href: "/resume.pdf" },
+    { label: "Résumé", href: "/resume.pdf" },
   ],
 };
+
+export const stats = [
+  { value: "8+", label: "Years designing products" },
+  { value: "12k+", label: "Teams using my work daily" },
+  { value: "92%", label: "Design system adoption" },
+  { value: "4", label: "Designers mentored" },
+];
+
+export const process = [
+  {
+    title: "Get close to the problem",
+    body: "Support calls, churn interviews, shadowing real work. The best insight is usually the thing nobody wrote down.",
+  },
+  {
+    title: "Reframe before I draw",
+    body: "Most hard problems get easier once you ask a better question. I spend real time here, with engineers in the room.",
+  },
+  {
+    title: "Design in the material",
+    body: "Prototypes over pictures. I test with real data and real edge cases, because that's where products break.",
+  },
+  {
+    title: "Ship, measure, systemise",
+    body: "Release in thin slices, watch what happens, and fold what works back into the design system.",
+  },
+];
 
 export const skills = {
   focus: [
@@ -112,7 +149,12 @@ export const projects: Project[] = [
     year: "2023 — 2024",
     company: "Ledgerly",
     tags: ["0→1", "B2B SaaS", "Fintech", "Design systems"],
-    cover: { className: "from-indigo-500 via-violet-500 to-fuchsia-500" },
+    cover: { variant: "ledger", tone: "violet" },
+    metrics: [
+      { value: "−38%", label: "Monthly close time" },
+      { value: "12→74%", label: "Tool adoption" },
+      { value: "3", label: "Teams reusing the patterns" },
+    ],
     overview:
       "Finance teams using Ledgerly were still doing account reconciliation in exported spreadsheets because the in-app tool couldn't handle real-world messiness — partial matches, multi-currency entries, and manual adjustments. I led the redesign of reconciliation from research through to a phased rollout across our largest accounts.",
     sections: [
@@ -154,7 +196,12 @@ export const projects: Project[] = [
     year: "2021",
     company: "Fintrace",
     tags: ["Activation", "Fintech", "0→1"],
-    cover: { className: "from-emerald-500 via-teal-500 to-cyan-500" },
+    cover: { variant: "onboarding", tone: "sage" },
+    metrics: [
+      { value: "39→68%", label: "Activation rate" },
+      { value: "2m 10s", label: "Time to first value" },
+      { value: "2", label: "Launches reusing the flow" },
+    ],
     overview:
       "New signups at Fintrace were dropping off before connecting their first bank account — the single action that unlocked the product's core value. I redesigned onboarding around getting a user to that moment as directly as possible.",
     sections: [
@@ -188,7 +235,12 @@ export const projects: Project[] = [
     year: "2018",
     company: "Studio Loop × Confidential Healthtech Client",
     tags: ["Healthtech", "Internal tools", "0→1"],
-    cover: { className: "from-amber-500 via-orange-500 to-rose-500" },
+    cover: { variant: "triage", tone: "peach" },
+    metrics: [
+      { value: "3×", label: "Volume, same headcount" },
+      { value: "47→9m", label: "Urgent response time" },
+      { value: "200+", label: "Messages per person / day" },
+    ],
     overview:
       "A telehealth startup's care coordination team was managing incoming patient messages through a shared inbox, and it was falling over as patient volume grew. I designed a purpose-built triage tool from scratch.",
     sections: [
@@ -222,7 +274,12 @@ export const projects: Project[] = [
     year: "2022 — 2023",
     company: "Ledgerly",
     tags: ["Design systems", "B2B SaaS", "Cross-functional"],
-    cover: { className: "from-slate-600 via-slate-500 to-zinc-400" },
+    cover: { variant: "system", tone: "slate" },
+    metrics: [
+      { value: "30→92%", label: "Component adoption" },
+      { value: "−35%", label: "UI build time" },
+      { value: "5", label: "Product teams aligned" },
+    ],
     overview:
       "Ledgerly's five product teams had each built their own version of common components — five different date pickers, four different empty states. I led the effort to consolidate them into a single design system engineers actually wanted to use.",
     sections: [

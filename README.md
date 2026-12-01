@@ -16,18 +16,26 @@ Open [http://localhost:3000](http://localhost:3000).
 Everything content-related lives in one file: **`src/lib/data.ts`**.
 
 - `profile` — name, role, bio, email, resume link, social links
+- `stats`, `process` — hero numbers and "How I work" steps
 - `skills` — focus areas and tools
 - `experience` — work history timeline
 - `projects` — case studies, each rendered at `/work/[slug]`
 
 Swap in your real copy there and the site updates everywhere it's used (home page, about page, case study pages, metadata).
 
-### Project cover images
+### Project covers
 
-Each project currently uses a CSS gradient (`cover.className`) as an image placeholder instead of a real screenshot. To use a real image:
+Each project's cover is an illustrated UI mockup (`src/components/project-cover.tsx`), chosen by `cover.variant` (`ledger`, `onboarding`, `triage`, `system`) and tinted by `cover.tone` (`violet`, `sage`, `peach`, `slate`; colors in `globals.css`). They adapt to light/dark automatically.
 
-1. Add the image to `public/`
-2. Replace the gradient `<div>` in `src/components/project-card.tsx` and `src/app/work/[slug]/page.tsx` with an `<Image />` pointing at it, or add an `image` field to the `Project` type in `data.ts` and swap it in.
+To use a real screenshot instead, add it to `public/` and swap `<ProjectCover />` for `<Image />` in `src/components/project-card.tsx` and `src/app/work/[slug]/page.tsx`.
+
+### Other content
+
+- `profile.headline` — hero headline in three parts; the middle word is set in accent italic
+- `profile.availability` — the status pill above the headline
+- `stats` — the four impact numbers under the hero
+- `process` — the four "How I work" steps
+- `project.metrics` — big headline numbers at the top of each case study
 
 ### Résumé
 
