@@ -69,7 +69,7 @@ export const profile = {
   /** Add a PDF to /public and set this to e.g. "/resume.pdf" to show résumé buttons. */
   resumeUrl: undefined as string | undefined,
   /** Add your LinkedIn URL here, e.g. "https://www.linkedin.com/in/your-handle". */
-  linkedinUrl: undefined as string | undefined,
+  linkedinUrl: "https://www.linkedin.com/in/nambirajanv" as string | undefined,
 };
 
 export const social = [
